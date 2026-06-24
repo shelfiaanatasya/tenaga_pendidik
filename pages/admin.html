@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Monitoring Kehadiran</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <div class="d-flex" id="wrapper">
+        <div class="bg-dark text-white border-end" id="sidebar-wrapper">
+            <div class="sidebar-heading border-bottom p-4 bg-primary text-white d-flex align-items-center">
+                <i class="fas fa-user-cog me-2 fs-4"></i>
+                <span class="fw-bold text-uppercase tracking-wide fs-5">Admin</span>
+            </div>
+            <div class="list-group list-group-flush sidebar-nav-list" id="sidebarMenu">
+                <a href="#dashboard-section" class="list-group-item list-group-item-action bg-dark text-white active" data-section="dashboard-section">
+                    <i class="fas fa-tachometer-alt me-3 text-primary"></i>Dashboard
+                </a>
+                <a href="#teachers-section" class="list-group-item list-group-item-action bg-dark text-white" data-section="teachers-section">
+                    <i class="fas fa-users me-3 text-success"></i>Data Tenaga Pendidik
+                </a>
+                <a href="#attendance-section" class="list-group-item list-group-item-action bg-dark text-white" data-section="attendance-section">
+                    <i class="fas fa-calendar-check me-3 text-warning"></i>Kelola Kehadiran
+                </a>
+                <a href="#schedule-section" class="list-group-item list-group-item-action bg-dark text-white" data-section="schedule-section">
+                    <i class="fas fa-clock me-3 text-info"></i>Kelola Jadwal Mengajar
+                </a>
+                <a href="#search-section" class="list-group-item list-group-item-action bg-dark text-white" data-section="search-section">
+                    <i class="fas fa-search me-3 text-danger"></i>Pencarian & Filter
+                </a>
+                <a href="#" id="btnLogout" class="list-group-item list-group-item-action bg-dark text-white mt-auto border-top text-danger">
+                    <i class="fas fa-sign-out-alt me-3"></i>Keluar
+                </a>
+            </div>
+        </div>
+
+        <div id="page-content-wrapper" class="w-100 bg-light">
+            <nav class="navbar navbar-expand-lg navbar-white bg-white border-bottom px-4 py-3 shadow-sm">
+                <div class="container-fluid p-0">
+                    <h5 class="m-0 fw-bold text-dark" id="currentSectionTitle">Dashboard</h5>
+                    <div class="ms-auto d-flex align-items-center">
+                        <span class="text-secondary small me-2" id="adminUserDisplay">Administrator</span>
+                        <div class="avatar-circle bg-primary text-white text-center fw-bold">A</div>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="container-fluid p-4" id="mainContent">
+
+                <section id="dashboard-section" class="content-section">
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-3">
+                            <div class="card card-custom border-0 bg-white shadow-sm p-4 h-100">
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <div>
+                                        <h6 class="text-muted text-uppercase mb-2 small fw-bold">Total Guru</h6>
+                                        <h2 class="mb-0 fw-bold text-dark" id="cardTotalTeachers">0</h2>
+                                    </div>
+                                    <div class="bg-primary-light p-3 rounded-circle text-primary">
+                                        <i class="fas fa-chalkboard-teacher fa-2x"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card card-custom border-0 bg-white shadow-sm p-4 h-100">
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <div>
+                                        <h6 class="text-muted text-uppercase mb-2 small fw-bold">Log Absensi</h6>
+                                        <h2 class="mb-0 fw-bold text-dark" id="cardTotalAttendance">0</h2>
+                                    </div>
+                                    <div class="bg-success-light p-3 rounded-circle text-success">
+                                        <i class="fas fa-clipboard-list fa-2x"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card card-custom border-0 bg-white shadow-sm p-4 h-100">
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <div>
+                                        <h6 class="text-muted text-uppercase mb-2 small fw-bold">Total Jadwal</h6>
+                                        <h2 class="mb-0 fw-bold text-dark" id="cardTotalSchedules">0</h2>
+                                    </div>
+                                    <div class="bg-info-light p-3 rounded-circle text-info">
+                                        <i class="fas fa-calendar-alt fa-2x"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card card-custom border-0 bg-white shadow-sm p-4 h-100">
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <div>
+                                        <h6 class="text-muted text-uppercase mb-2 small fw-bold">Rasio Hadir Bln Ini</h6>
+                                        <h2 class="mb-0 fw-bold text-dark" id="cardAttendanceRate">0%</h2>
+                                    </div>
+                                    <div class="bg-warning-light p-3 rounded-circle text-warning">
+                                        <i class="fas fa-percentage fa-2x"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="card card-custom border-0 bg-white shadow-sm p-4 mb-4">
+                                <h5 class="fw-bold mb-4 text-dark"><i class="fas fa-chart-bar text-primary me-2"></i>Statistik Kehadiran Bulanan</h5>
+                                <div style="height: 350px; position: relative;">
+                                    <canvas id="adminMainChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="teachers-section" class="content-section d-none">
+                    <div class="card card-custom border-0 bg-white shadow-sm p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div class="input-group w-50">
+                                <span class="input-group-text bg-light border-end-0"><i class="fas fa-search text-muted"></i></span>
+                                <input type="text" id="searchTeacherInput" class="form-control bg-light border-start-0" placeholder="Cari nama guru atau mata pelajaran...">
+                            </div>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#teacherModal" id="btnOpenAddTeacher">
+                                <i class="fas fa-plus me-2"></i>Tambah Tenaga Pendidik
+                            </button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle custom-table">
+                                <thead class="table-light text-uppercase">
+                                    <tr>
+                                        <th>ID Guru</th>
+                                        <th>Nama Lengkap</th>
+                                        <th>Mata Pelajaran</th>
+                                        <th>Email</th>
+                                        <th>No. Telepon</th>
+                                        <th class="text-center">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="teacherTableBody">
+                                    </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="attendance-section" class="content-section d-none">
+                    <div class="card card-custom border-0 bg-white shadow-sm p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h5 class="fw-bold text-dark m-0">Log Absensi Guru</h5>
+                            <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#attendanceModal" id="btnOpenAddAttendance">
+                                <i class="fas fa-calendar-plus me-2"></i>Input Absen Manual
+                            </button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle custom-table">
+                                <thead class="table-light text-uppercase">
+                                    <tr>
+                                        <th>Nama Tenaga Pendidik</th>
+                                        <th>Tanggal</th>
+                                        <th>Status Kehadiran</th>
+                                        <th>Catatan / Keterangan</th>
+                                        <th class="text-center">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="attendanceTableBody">
+                                    </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="schedule-section" class="content-section d-none">
+                    <div class="card card-custom border-0 bg-white shadow-sm p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h5 class="fw-bold text-dark m-0">Master Jadwal Pembelajaran</h5>
+                            <button class="btn btn-info text-white" data-bs-toggle="modal" data-bs-target="#scheduleModal" id="btnOpenAddSchedule">
+                                <i class="fas fa-plus me-2"></i>Tambah Jadwal Baru
+                            </button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle custom-table">
+                                <thead class="table-light text-uppercase">
+                                    <tr>
+                                        <th>Nama Tenaga Pendidik</th>
+                                        <th>Mata Pelajaran</th>
+                                        <th>Hari</th>
+                                        <th>Waktu</th>
+                                        <th>Ruang Kelas</th>
+                                        <th class="text-center">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="scheduleTableBody">
+                                    </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="search-section" class="content-section d-none">
+                    <div class="card card-custom border-0 bg-white shadow-sm p-4 mb-4">
+                        <h5 class="fw-bold text-dark mb-4">Pusat Filter & Pemetaan Global</h5>
+                        <form id="globalFilterForm" class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label small fw-bold text-muted">NAMA GURU</label>
+                                <input type="text" id="filterGlobalName" class="form-control" placeholder="Semua guru...">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small fw-bold text-muted">STATUS KEHADIRAN</label>
+                                <select id="filterGlobalStatus" class="form-select">
+                                    <option value="ALL">Semua Status</option>
+                                    <option value="Present">Present (Hadir)</option>
+                                    <option value="Sick">Sick (Sakit)</option>
+                                    <option value="Permission">Permission (Izin)</option>
+                                    <option value="Absent">Absent (Alpa)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small fw-bold text-muted">TANGGAL KHUSUS</label>
+                                <input type="date" id="filterGlobalDate" class="form-control">
+                            </div>
+                            <div class="col-12 d-flex justify-content-end gap-2 mt-4">
+                                <button type="button" id="btnResetFilter" class="btn btn-light border">Reset Filter</button>
+                                <button type="submit" class="btn btn-primary px-4">Terapkan Filter</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="card card-custom border-0 bg-white shadow-sm p-4">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle custom-table">
+                                <thead class="table-light text-uppercase">
+                                    <tr>
+                                        <th>Nama Tenaga Pendidik</th>
+                                        <th>Tanggal Absensi</th>
+                                        <th>Status</th>
+                                        <th>Keterangan Tambahan</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="globalFilterTableBody">
+                                    </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="teacherModal" data-bs-backdrop="static" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title fw-bold" id="teacherModalTitle">Tambah Tenaga Pendidik</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-shadow="none" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="teacherForm">
+                    <div class="modal-body p-4">
+                        <input type="hidden" id="teacherFormIndex">
+                        <div class="mb-3">
+                            <label for="tId" class="form-label small fw-bold">ID GURU / NIP</label>
+                            <input type="text" id="tId" class="form-control" required placeholder="Contoh: NIP.198203...">
+                        </div>
+                        <div class="mb-3">
+                            <label for="tName" class="form-label small fw-bold">NAMA LENGKAP</label>
+                            <input type="text" id="tName" class="form-control" required placeholder="Nama Lengkap Beserta Gelar">
+                        </div>
+                        <div class="mb-3">
+                            <label for="tSubject" class="form-label small fw-bold">MATA PELAJARAN UTAMA</label>
+                            <input type="text" id="tSubject" class="form-control" required placeholder="Contoh: Matematika, Fisika">
+                        </div>
+                        <div class="mb-3">
+                            <label for="tEmail" class="form-label small fw-bold">EMAIL SEKOLAH</label>
+                            <input type="email" id="tEmail" class="form-control" required placeholder="guru@sekolah.sch.id">
+                        </div>
+                        <div class="mb-3">
+                            <label for="tPhone" class="form-label small fw-bold">NOMOR TELEPON</label>
+                            <input type="text" id="tPhone" class="form-control" required placeholder="Contoh: 08123456789">
+                        </div>
+                    </div>
+                    <div class="modal-footer bg-light">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-primary" id="teacherSubmitButton">Simpan Data</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="attendanceModal" data-bs-backdrop="static" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title fw-bold" id="attendanceModalTitle">Input Absen Manual</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="attendanceForm">
+                    <div class="modal-body p-4">
+                        <input type="hidden" id="attendanceFormIndex">
+                        <div class="mb-3">
+                            <label for="attName" class="form-label small fw-bold">NAMA TENAGA PENDIDIK</label>
+                            <select id="attName" class="form-select" required>
+                                </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="attDate" class="form-label small fw-bold">TANGGAL ABSENSI</label>
+                            <input type="date" id="attDate" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="attStatus" class="form-label small fw-bold">STATUS KEHADIRAN</label>
+                            <select id="attStatus" class="form-select" required>
+                                <option value="Present">Present (Hadir)</option>
+                                <option value="Sick">Sick (Sakit)</option>
+                                <option value="Permission">Permission (Izin)</option>
+                                <option value="Absent">Absent (Alpa)</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="attNotes" class="form-label small fw-bold">CATATAN / KETERANGAN</label>
+                            <textarea id="attNotes" class="form-control" rows="2" placeholder="Keterangan tambahan jika diperlukan..."></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer bg-light">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-success" id="attendanceSubmitButton">Simpan Log Absen</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="scheduleModal" data-bs-backdrop="static" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-info text-white">
+                    <h5 class="modal-title fw-bold" id="scheduleModalTitle">Tambah Jadwal Baru</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="scheduleForm">
+                    <div class="modal-body p-4">
+                        <input type="hidden" id="scheduleFormIndex">
+                        <div class="mb-3">
+                            <label for="schName" class="form-label small fw-bold">NAMA TENAGA PENDIDIK</label>
+                            <select id="schName" class="form-select" required>
+                                </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="schSubject" class="form-label small fw-bold">MATA PELAJARAN</label>
+                            <input type="text" id="schSubject" class="form-control" required placeholder="Contoh: Kimia Terapan">
+                        </div>
+                        <div class="mb-3">
+                            <label for="schDay" class="form-label small fw-bold">HARI</label>
+                            <select id="schDay" class="form-select" required>
+                                <option value="Senin">Senin</option>
+                                <option value="Selasa">Selasa</option>
+                                <option value="Rabu">Rabu</option>
+                                <option value="Kamis">Kamis</option>
+                                <option value="Jumat">Jumat</option>
+                                <option value="Sabtu">Sabtu</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="schTime" class="form-label small fw-bold">WAKTU / JAM PELAJARAN</label>
+                            <input type="text" id="schTime" class="form-control" required placeholder="Contoh: 07:30 - 09:00">
+                        </div>
+                        <div class="mb-3">
+                            <label for="schRoom" class="form-label small fw-bold">RUANG KELAS</label>
+                            <input type="text" id="schRoom" class="form-control" required placeholder="Contoh: Kelas XII IPA 1">
+                        </div>
+                    </div>
+                    <div class="modal-footer bg-light">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-info text-white" id="scheduleSubmitButton">Simpan Jadwal</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/admin.js"></script>
+</body>
+</html>

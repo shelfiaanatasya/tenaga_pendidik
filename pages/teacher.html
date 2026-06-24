@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard - E-Hadir</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <div class="d-flex" id="wrapper">
+        <div class="bg-dark text-white border-end" id="sidebar-wrapper">
+            <div class="sidebar-heading border-bottom p-4 bg-success text-white d-flex align-items-center">
+                <i class="fas fa-chalkboard-teacher me-2 fs-4"></i>
+                <span class="fw-bold text-uppercase tracking-wide fs-5">Teacher Hub</span>
+            </div>
+            <div class="list-group list-group-flush sidebar-nav-list" id="sidebarMenu">
+                <a href="#dashboard-section" class="list-group-item list-group-item-action bg-dark text-white active" data-section="dashboard-section">
+                    <i class="fas fa-th-large me-3 text-primary"></i>Dashboard
+                </a>
+                <a href="#input-section" class="list-group-item list-group-item-action bg-dark text-white" data-section="input-section">
+                    <i class="fas fa-edit me-3 text-success"></i>Input Kehadiran
+                </a>
+                <a href="#history-section" class="list-group-item list-group-item-action bg-dark text-white" data-section="history-section">
+                    <i class="fas fa-history me-3 text-warning"></i>Riwayat Kehadiran
+                </a>
+                <a href="#schedule-section" class="list-group-item list-group-item-action bg-dark text-white" data-section="schedule-section">
+                    <i class="fas fa-calendar-alt me-3 text-info"></i>Jadwal Mengajar
+                </a>
+                <a href="#profile-section" class="list-group-item list-group-item-action bg-dark text-white" data-section="profile-section">
+                    <i class="fas fa-user-circle me-3 text-light"></i>Profil Saya
+                </a>
+                <a href="#" id="btnLogout" class="list-group-item list-group-item-action bg-dark text-white mt-auto border-top text-danger">
+                    <i class="fas fa-sign-out-alt me-3"></i>Keluar
+                </a>
+            </div>
+        </div>
+
+        <div id="page-content-wrapper" class="w-100 bg-light">
+            <nav class="navbar navbar-expand-lg navbar-white bg-white border-bottom px-4 py-3 shadow-sm">
+                <div class="container-fluid p-0">
+                    <h5 class="m-0 fw-bold text-dark" id="currentSectionTitle">Dashboard</h5>
+                    <div class="ms-auto d-flex align-items-center">
+                        <span class="text-secondary small me-2" id="teacherUserDisplay">Nama Tenaga Pendidik</span>
+                        <div class="avatar-circle bg-success text-white text-center fw-bold">T</div>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="container-fluid p-4" id="mainContent">
+                
+                <section id="dashboard-section" class="content-section">
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-3">
+                            <div class="card card-custom border-0 bg-white shadow-sm p-4 h-100">
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <div>
+                                        <h6 class="text-muted text-uppercase mb-2 small fw-bold">Rasio Hadir Total</h6>
+                                        <h2 class="mb-0 fw-bold text-dark" id="cardAttendancePct">0%</h2>
+                                    </div>
+                                    <div class="bg-primary-light p-3 rounded-circle text-primary">
+                                        <i class="fas fa-percentage fa-2x"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card card-custom border-0 bg-white shadow-sm p-4 h-100">
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <div>
+                                        <h6 class="text-muted text-uppercase mb-2 small fw-bold">Hadir Bulan Ini</h6>
+                                        <h2 class="mb-0 fw-bold text-dark" id="cardMonthlyCount">0 Hari</h2>
+                                    </div>
+                                    <div class="bg-success-light p-3 rounded-circle text-success">
+                                        <i class="fas fa-calendar-check fa-2x"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card card-custom border-0 bg-white shadow-sm p-4 h-100">
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <div>
+                                        <h6 class="text-muted text-uppercase mb-2 small fw-bold">Kelas Hari Ini</h6>
+                                        <h2 class="mb-0 fw-bold text-dark" id="cardClassesToday">0 Kelas</h2>
+                                    </div>
+                                    <div class="bg-info-light p-3 rounded-circle text-info">
+                                        <i class="fas fa-school fa-2x"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card card-custom border-0 bg-white shadow-sm p-4 h-100">
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <div>
+                                        <h6 class="text-muted text-uppercase mb-2 small fw-bold">Jam Mengajar Sem</h6>
+                                        <h2 class="mb-0 fw-bold text-dark" id="cardWeeklyHours">0 Jam</h2>
+                                    </div>
+                                    <div class="bg-warning-light p-3 rounded-circle text-warning">
+                                        <i class="fas fa-hourglass-half fa-2x"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card card-custom border-0 bg-white shadow-sm p-4 text-dark mb-4">
+                        <h4 class="fw-bold mb-1">Selamat Datang Kembali!</h4>
+                        <p class="text-muted mb-0">Silahkan periksa jadwal mengajar Anda secara berkala dan isi log kehadiran harian.</p>
+                    </div>
+                </section>
+
+                <section id="input-section" class="content-section d-none">
+                    <div class="row">
+                        <div class="col-md-6 mx-auto">
+                            <div class="card card-custom border-0 bg-white shadow-sm p-4">
+                                <h5 class="fw-bold mb-4 text-dark"><i class="fas fa-file-signature text-success me-2"></i>Form Mandiri Kehadiran</h5>
+                                <div id="inputAlert" class="alert alert-success d-none" role="alert">Log absen berhasil disimpan.</div>
+                                <form id="teacherAttendanceForm">
+                                    <div class="mb-3">
+                                        <label for="insDate" class="form-label small fw-bold">TANGGAL HARI INI</label>
+                                        <input type="date" id="insDate" class="form-control" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="insStatus" class="form-label small fw-bold">STATUS KEHADIRAN</label>
+                                        <select id="insStatus" class="form-select" required>
+                                            <option value="Present">Present (Hadir)</option>
+                                            <option value="Sick">Sick (Sakit)</option>
+                                            <option value="Permission">Permission (Izin)</option>
+                                            <option value="Absent">Absent (Alpa)</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-4">
+                                        <label for="insNotes" class="form-label small fw-bold">CATATAN TAMBAHAN</label>
+                                        <textarea id="insNotes" class="form-control" rows="3" placeholder="Isi alasan atau keterangan jika Anda sakit/izin..."></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-success w-100 py-2 fw-bold">Kirim Absensi Saya</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="history-section" class="content-section d-none">
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-6">
+                            <div class="card card-custom border-0 bg-white shadow-sm p-4">
+                                <h6 class="fw-bold text-dark mb-3"><i class="fas fa-chart-pie text-warning me-2"></i>Ringkasan Kehadiran Bulanan</h6>
+                                <div class="d-flex justify-content-around text-center py-2" id="monthlySummaryWrapper">
+                                    <div>
+                                        <div class="fs-4 fw-bold text-success" id="sumPresent">0</div>
+                                        <span class="small text-muted">Present</span>
+                                    </div>
+                                    <div>
+                                        <div class="fs-4 fw-bold text-primary" id="sumSick">0</div>
+                                        <span class="small text-muted">Sick</span>
+                                    </div>
+                                    <div>
+                                        <div class="fs-4 fw-bold text-warning" id="sumPermission">0</div>
+                                        <span class="small text-muted">Permission</span>
+                                    </div>
+                                    <div>
+                                        <div class="fs-4 fw-bold text-danger" id="sumAbsent">0</div>
+                                        <span class="small text-muted">Absent</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card card-custom border-0 bg-white shadow-sm p-4 d-flex justify-content-center align-items-center">
+                                <div class="text-center">
+                                    <h6 class="fw-bold text-dark mb-2">Status Akumulasi</h6>
+                                    <div class="badge bg-success-light text-success p-3 rounded-pill fs-6" id="historyStatusBadge">Konsisten & Baik</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card card-custom border-0 bg-white shadow-sm p-4">
+                        <h5 class="fw-bold text-dark mb-3">Tabel Log Absensi Personal</h5>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle custom-table">
+                                <thead class="table-light text-uppercase">
+                                    <tr>
+                                        <th>Tanggal Absen</th>
+                                        <th>Status Absensi</th>
+                                        <th>Keterangan / Catatan</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="historyTableBody">
+                                    </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="schedule-section" class="content-section d-none">
+                    <div class="card card-custom border-0 bg-white shadow-sm p-4">
+                        <h5 class="fw-bold text-dark mb-4"><i class="fas fa-calendar-alt text-info me-2"></i>Agenda Pengajaran Mingguan</h5>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle custom-table">
+                                <thead class="table-light text-uppercase">
+                                    <tr>
+                                        <th>Hari</th>
+                                        <th>Waktu Kegiatan</th>
+                                        <th>Mata Pelajaran</th>
+                                        <th>Ruang Kelas</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="scheduleTableBody">
+                                    </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="profile-section" class="content-section d-none">
+                    <div class="row">
+                        <div class="col-md-6 mx-auto">
+                            <div class="card card-custom border-0 bg-white shadow-sm p-4 text-center">
+                                <div class="avatar-circle bg-dark text-white text-center fw-bold fs-2 mx-auto mb-3" style="width: 80px; height: 80px; line-height: 80px;">T</div>
+                                <h4 class="fw-bold text-dark mb-1" id="profName">-</h4>
+                                <p class="text-muted small mb-4" id="profSubject">-</p>
+                                
+                                <div class="text-start border-top pt-3">
+                                    <div class="mb-3">
+                                        <label class="text-muted small d-block mb-1">EMAIL INSTITUSI</label>
+                                        <span class="fw-bold text-dark" id="profEmail">-</span>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="text-muted small d-block mb-1">NOMOR TELEPON</label>
+                                        <span class="fw-bold text-dark" id="profPhone">-</span>
+                                    </div>
+                                    <div class="mb-2">
+                                        <label class="text-muted small d-block mb-1">AKSES SISTEM</label>
+                                        <span class="badge bg-success-light text-success px-3 py-2 rounded-pill">Tenaga Pendidik Aktif</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/teacher.js"></script>
+</body>
+</html>
